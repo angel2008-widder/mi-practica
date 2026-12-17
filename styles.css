@@ -326,6 +326,57 @@ fieldset legend { padding: 0; }
 .chart-legend { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--brand-gradient); }
 footer { padding: 18px 0 0; color: #9da2b5; font-size: 10px; text-align: center; }
 
+.sync-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 16px 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.sync-copy h2 { margin: 0 0 5px; font-size: 14px; }
+.sync-copy p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.sync-copy .sync-error { color: #ffaaa3; }
+.sync-panels { min-width: 0; }
+.sync-form { display: grid; gap: 8px; }
+.sync-form[hidden], .sync-account[hidden] { display: none; }
+.sync-form h3 { margin: 0 0 2px; font-size: 13px; }
+.sync-form input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #36384a;
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--ink);
+  font-size: 12px;
+}
+.sync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sync-actions button, .sync-account button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #3b4352;
+  border-radius: 8px;
+  background: #222936;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+.sync-actions button:first-child { border-color: transparent; background: var(--brand-gradient); color: #171927; }
+.sync-actions button.auth-switch {
+  border-color: transparent;
+  background: transparent;
+  color: #bfb4ff;
+}
+.sync-actions button.auth-switch:hover { text-decoration: underline; }
+.sync-actions button:disabled, .sync-account button:disabled { opacity: .6; cursor: wait; }
+.sync-account p { margin: 0 0 10px; color: var(--muted); font-size: 11px; }
+.sync-account strong { color: var(--ink); }
+
 @media (prefers-reduced-motion: reduce) {
   .chart-bar-fill { transition: none; }
   .weekly-card.reveal-pending { transform: none; transition: none; }
@@ -345,6 +396,8 @@ footer { padding: 18px 0 0; color: #9da2b5; font-size: 10px; text-align: center;
   .weekly-card { padding: 19px 15px 15px; }
   .week-chart { gap: 4px; }
   .chart-hours { font-size: 9px; }
+  .sync-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  .sync-actions button, .sync-account button { min-height: 44px; }
 }
 
 @media (max-width: 480px) {
@@ -355,4 +408,5 @@ footer { padding: 18px 0 0; color: #9da2b5; font-size: 10px; text-align: center;
   .brand-title { font-size: 20px; }
   .intro-copy { font-size: 12px; }
   .progress-foot { font-size: 10px; }
+  .sync-actions button { flex: 1 1 100%; }
 }

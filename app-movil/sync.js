@@ -3,11 +3,18 @@ const ACCOUNT_STORAGE_KEY = "mi-jornada-cuenta";
 const PENDING_DELETES_KEY = "mi-jornada-eliminadas";
 const SYNCED_IDS_KEY = "mi-jornada-ids-sincronizados";
 const statusLabel = document.querySelector("#sync-status");
-const syncForm = document.querySelector("#sync-form");
-const emailInput = document.querySelector("#sync-email");
-const passwordInput = document.querySelector("#sync-password");
-const signInButton = document.querySelector("#sync-sign-in");
-const signUpButton = document.querySelector("#sync-sign-up");
+const loginForm = document.querySelector("#login-form");
+const registerForm = document.querySelector("#register-form");
+const loginEmailInput = document.querySelector("#login-email");
+const loginPasswordInput = document.querySelector("#login-password");
+const registerEmailInput = document.querySelector("#register-email");
+const registerPasswordInput = document.querySelector("#register-password");
+const loginSubmitButton = document.querySelector("#login-submit");
+const registerSubmitButton = document.querySelector("#register-submit");
+const showRegisterButton = document.querySelector("#show-register");
+const showLoginButton = document.querySelector("#show-login");
+const syncAccount = document.querySelector("#sync-account");
+const syncAccountEmail = document.querySelector("#sync-account-email");
 const signOutButton = document.querySelector("#sync-sign-out");
 
 let supabase;
@@ -20,6 +27,25 @@ function setSyncStatus(message, isError = false) {
   window.dispatchEvent(new CustomEvent("practice-sync-status", {
     detail: { message, isError }
   }));
+}
+
+function setAuthBusy(isBusy) {
+  loginSubmitButton.disabled = isBusy;
+  registerSubmitButton.disabled = isBusy;
+  showRegisterButton.disabled = isBusy;
+  showLoginButton.disabled = isBusy;
+}
+
+function showLogin() {
+  loginForm.hidden = false;
+  registerForm.hidden = true;
+  setSyncStatus("Inicia sesión o crea una cuenta para sincronizar tus jornadas.");
+}
+
+function showRegister() {
+  loginForm.hidden = true;
+  registerForm.hidden = false;
+  setSyncStatus("Crea una cuenta para sincronizar tus jornadas entre dispositivos.");
 }
 
 function isConfigured() {
@@ -140,8 +166,7 @@ async function runSync(operation) {
 }
 
 async function initializeSupabase() {
-  signInButton.disabled = true;
-  signUpButton.disabled = true;
+  setAuthBusy(true);
   try {
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
     supabase = createClient(config.url, config.anonKey);
@@ -187,19 +212,66 @@ async function initializeSupabase() {
       }
     };
 
+    showLogin();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       currentUserId = session?.user?.id || null;
-      emailInput.disabled = Boolean(currentUserId);
-      passwordInput.disabled = Boolean(currentUserId);
-      signInButton.hidden = Boolean(currentUserId);
-      signUpButton.hidden = Boolean(currentUserId);
-      signOutButton.hidden = !currentUserId;
+      loginForm.hidden = Boolean(currentUserId);
+      registerForm.hidden = Boolean(currentUserId);
+      syncAccount.hidden = !currentUserId;
+      if (currentUserId) {
+        syncAccountEmail.textContent = session.user.email || "Cuenta activa";
+      } else {
+        loginForm.hidden = false;
+        registerForm.hidden = true;
+      }
       if (currentUserId) {
         window.setTimeout(() => {
           runSync((userId) => synchronizeAccount(userId));
         }, 0);
       } else if (event === "SIGNED_OUT") {
         setSyncStatus("Sesión cerrada. Tus registros locales se mantienen.");
+      }
+    });
+
+    showRegisterButton.addEventListener("click", showRegister);
+    showLoginButton.addEventListener("click", showLogin);
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setAuthBusy(true);
+      try {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: loginEmailInput.value.trim(),
+          password: loginPasswordInput.value
+        });
+        if (error) throw error;
+      } catch (error) {
+        console.error("Error al iniciar sesión:", error);
+        setSyncStatus("No se pudo iniciar sesión. Revisa tu correo y contraseña.", true);
+      } finally {
+        setAuthBusy(false);
+      }
+    });
+
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setAuthBusy(true);
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: registerEmailInput.value.trim(),
+          password: registerPasswordInput.value
+        });
+        if (error) throw error;
+        if (!data.session) {
+          loginEmailInput.value = registerEmailInput.value.trim();
+          showLogin();
+          setSyncStatus("Cuenta creada. Confirma tu correo para iniciar sesión.");
+        }
+      } catch (error) {
+        console.error("Error al crear la cuenta:", error);
+        setSyncStatus("No se pudo crear la cuenta. Revisa tu correo y contraseña.", true);
+      } finally {
+        setAuthBusy(false);
       }
     });
 
@@ -217,53 +289,13 @@ async function initializeSupabase() {
       if (error) setSyncStatus("No se pudo cerrar la sesión.", true);
     });
 
-    syncForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      signInButton.disabled = true;
-      signUpButton.disabled = true;
-      try {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: emailInput.value.trim(),
-          password: passwordInput.value
-        });
-        if (error) throw error;
-      } catch (error) {
-        console.error("Error al iniciar sesión:", error);
-        setSyncStatus("No se pudo iniciar sesión. Revisa tu correo, contraseña y la configuración.", true);
-      } finally {
-        signInButton.disabled = false;
-        signUpButton.disabled = false;
-      }
-    });
-
-    signUpButton.addEventListener("click", async () => {
-      if (!syncForm.reportValidity()) return;
-      signInButton.disabled = true;
-      signUpButton.disabled = true;
-      try {
-        const { data, error } = await supabase.auth.signUp({
-          email: emailInput.value.trim(),
-          password: passwordInput.value
-        });
-        if (error) throw error;
-        if (!data.session) {
-          setSyncStatus("Cuenta creada. Confirma tu correo para poder iniciar sesión.");
-        }
-      } catch (error) {
-        console.error("Error al crear la cuenta:", error);
-        setSyncStatus("No se pudo crear la cuenta. Revisa tu correo y contraseña.", true);
-      } finally {
-        signInButton.disabled = false;
-        signUpButton.disabled = false;
-      }
-    });
-
     void subscription;
-    signInButton.disabled = false;
-    signUpButton.disabled = false;
+    setAuthBusy(false);
   } catch (error) {
     console.error("No se pudo cargar el servicio de sincronización:", error);
     setSyncStatus("No se pudo conectar con Supabase. Los registros siguen guardándose en este dispositivo.", true);
+    loginSubmitButton.disabled = true;
+    registerSubmitButton.disabled = true;
   }
 }
 
@@ -271,5 +303,7 @@ if (isConfigured()) {
   setSyncStatus("Conectando con el servicio de sincronización…");
   void initializeSupabase();
 } else {
-  syncForm.hidden = true;
+  loginForm.hidden = true;
+  registerForm.hidden = true;
+  setSyncStatus("Supabase no está configurado; los registros se guardan en este dispositivo.", true);
 }

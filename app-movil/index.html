@@ -62,23 +62,40 @@
     <section class="sync-card" aria-labelledby="sync-title">
       <div class="sync-copy">
         <h2 id="sync-title">Tus datos en tus dispositivos</h2>
-        <p id="sync-status" role="status" aria-live="polite">Guardado en este dispositivo. Configura Supabase para sincronizar.</p>
+        <p id="sync-status" role="status" aria-live="polite">Inicia sesión o crea una cuenta para sincronizar tus jornadas.</p>
       </div>
-      <form class="sync-form" id="sync-form">
-        <label class="sr-only" for="sync-email">Correo para sincronizar</label>
-        <input id="sync-email" name="email" type="email" autocomplete="email" placeholder="Tu correo" required>
-        <label class="sr-only" for="sync-password">Contraseña de sincronización</label>
-        <input id="sync-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)" required>
-        <div class="sync-actions">
-          <button type="submit" id="sync-sign-in">Iniciar sesión</button>
-          <button type="button" id="sync-sign-up">Crear cuenta</button>
-          <button type="button" id="sync-sign-out" hidden>Cerrar sesión</button>
+      <div class="sync-panels">
+        <form class="sync-form" id="login-form">
+          <h3>Iniciar sesión</h3>
+          <label class="sr-only" for="login-email">Correo electrónico</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+          <label class="sr-only" for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña" required>
+          <div class="sync-actions">
+            <button type="submit" id="login-submit">Iniciar sesión</button>
+            <button class="auth-switch" type="button" id="show-register">¿No tienes una cuenta? Regístrate</button>
+          </div>
+        </form>
+        <form class="sync-form" id="register-form" hidden>
+          <h3>Crear cuenta</h3>
+          <label class="sr-only" for="register-email">Correo electrónico</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required>
+          <label class="sr-only" for="register-password">Contraseña</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)" required>
+          <div class="sync-actions">
+            <button type="submit" id="register-submit">Crear cuenta</button>
+            <button class="auth-switch" type="button" id="show-login">¿Ya tienes una cuenta? Inicia sesión</button>
+          </div>
+        </form>
+        <div class="sync-account" id="sync-account" hidden>
+          <p>Sesión iniciada como <strong id="sync-account-email"></strong></p>
+          <button type="button" id="sync-sign-out">Cerrar sesión</button>
         </div>
-      </form>
+      </div>
     </section>
 
     <div class="content-grid">
-      <section class="form-card reveal-card reveal-on-top" aria-labelledby="form-title">
+      <section class="form-card" aria-labelledby="form-title">
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">+</div>
           <div>
