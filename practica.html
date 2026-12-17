@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaffff">
   <title>Mis horas de trabajo</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="cloud-sync.js?v=4" defer></script>
+  <script src="cloud-sync.js?v=5" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -63,7 +63,10 @@
           <label class="sr-only" for="login-email">Correo electrónico</label>
           <input id="login-email" name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required>
           <label class="sr-only" for="login-password">Contraseña</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña" required>
+          <div class="password-field">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="login-password" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button>
+          </div>
           <div class="sync-actions">
             <button type="submit" id="login-submit">Iniciar sesión</button>
             <button class="auth-switch" type="button" id="show-register">¿No tienes una cuenta? Regístrate</button>
@@ -74,7 +77,10 @@
           <label class="sr-only" for="register-email">Correo electrónico</label>
           <input id="register-email" name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required>
           <label class="sr-only" for="register-password">Contraseña</label>
-          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)" required>
+          <div class="password-field">
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="register-password" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button>
+          </div>
           <div class="sync-actions">
             <button type="submit" id="register-submit">Crear cuenta</button>
             <button class="auth-switch" type="button" id="show-login">¿Ya tienes una cuenta? Inicia sesión</button>

@@ -17,6 +17,21 @@ const syncAccount = document.querySelector("#sync-account");
 const syncAccountEmail = document.querySelector("#sync-account-email");
 const signOutButton = document.querySelector("#sync-sign-out");
 
+for (const toggle of document.querySelectorAll("[data-password-toggle]")) {
+  const passwordInput = document.getElementById(toggle.getAttribute("aria-controls"));
+  if (!passwordInput) {
+    console.error("No se encontró el campo de contraseña asociado al botón.");
+    continue;
+  }
+  toggle.addEventListener("click", () => {
+    const showPassword = passwordInput.type === "password";
+    passwordInput.type = showPassword ? "text" : "password";
+    toggle.textContent = showPassword ? "Ocultar" : "Ver";
+    toggle.setAttribute("aria-label", showPassword ? "Ocultar contraseña" : "Mostrar contraseña");
+    toggle.setAttribute("aria-pressed", String(showPassword));
+  });
+}
+
 let supabase;
 let currentUserId = null;
 let syncQueue = Promise.resolve();
