@@ -377,7 +377,10 @@ function render() {
     remove.addEventListener("click", () => {
       const previousEntries = entries;
       entries = entries.filter((item) => item.id !== entry.id);
-      if (saveEntries()) render();
+      if (saveEntries()) {
+        render();
+        void window.practiceSync?.remove(entry.id);
+      }
       else entries = previousEntries;
     });
     trailing.append(duration, remove);
@@ -462,11 +465,30 @@ form.addEventListener("submit", (event) => {
     entries = entries.filter((item) => item.id !== entry.id);
     return;
   }
+  void window.practiceSync?.upsert(entry);
   form.reset();
   setToday();
   updateCalculation();
   render();
 });
+
+window.practiceApp = {
+  getEntries() {
+    return [...entries];
+  },
+  replaceEntries(nextEntries) {
+    if (!Array.isArray(nextEntries) || !nextEntries.every(isValidEntry)) {
+      throw new Error("La sincronización devolvió jornadas con un formato no válido.");
+    }
+    const previousEntries = entries;
+    entries = nextEntries;
+    if (!saveEntries()) {
+      entries = previousEntries;
+      throw new Error("No se pudieron guardar localmente las jornadas sincronizadas.");
+    }
+    render();
+  }
+};
 
 setToday();
 updateCalculation();

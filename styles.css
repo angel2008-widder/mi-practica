@@ -81,6 +81,7 @@ button, input { font: inherit; }
 .brand-icon { width: 32px; height: 32px; }
 
 .saved-label { gap: 8px; color: #285157; font-size: 12px; }
+.saved-label.sync-error { color: #a52e38; }
 .saved-dot { width: 7px; height: 7px; border-radius: 50%; background: #287c7d; }
 
 .intro { margin: 48px 0 25px; }

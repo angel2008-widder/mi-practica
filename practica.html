@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#eaffff">
   <title>Mis horas de trabajo</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -21,7 +23,7 @@
         </span>
       </a>
       <span class="brand-title">Mi Práctica</span>
-      <span class="saved-label"><span class="saved-dot"></span> Guardado en este dispositivo</span>
+      <span class="saved-label" id="saved-label"><span class="saved-dot"></span> Guardado en este dispositivo</span>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
