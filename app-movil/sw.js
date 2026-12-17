@@ -1,4 +1,4 @@
-const CACHE_NAME = "mi-practica-mobile-v2";
+const CACHE_NAME = "mi-practica-mobile-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
