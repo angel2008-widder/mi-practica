@@ -1,0 +1,20 @@
+{
+  "name": "Mi Práctica - Registro de horas",
+  "short_name": "Mi Práctica",
+  "description": "Registra tus jornadas de práctica y consulta tu progreso.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#102a2e",
+  "background_color": "#102a2e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

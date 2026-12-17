@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a2e">
+  <meta name="description" content="Registra tus jornadas de práctica y consulta tu progreso desde el móvil.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Mis horas de trabajo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="sync.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mi Práctica, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 36 36" focusable="false">
+            <circle cx="18" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+            <path d="M18 10v8l5 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+            <circle cx="18" cy="18" r="1.6" fill="#ffffff"></circle>
+          </svg>
+        </span>
+      </a>
+      <span class="brand-title">Mi Práctica</span>
+      <span class="saved-label"><span class="saved-dot"></span> Guardado en este dispositivo</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">SEGUIMIENTO DE PRÁCTICA</p>
+      <h1 id="page-title">Cada hora cuenta.</h1>
+      <p class="intro-copy">Registra tus jornadas, aunque cada día tenga un horario distinto.</p>
+    </section>
+
+    <section class="progress-card" aria-labelledby="progress-title">
+      <div class="progress-heading">
+        <div>
+          <p class="eyebrow">TU PROGRESO</p>
+          <h2 id="progress-title"><span id="completed-hours">0 h</span> <span class="progress-divider">/</span> <span class="goal">360 h</span></h2>
+        </div>
+        <div class="remaining-box">
+          <span class="remaining-label">TE FALTAN</span>
+          <strong id="remaining-hours">360 h</strong>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progreso de horas completadas" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-foot">
+        <span id="progress-percent">0% completado</span>
+        <span>Meta total <strong>360 horas</strong></span>
+      </div>
+    </section>
+
+    <section class="sync-card" aria-labelledby="sync-title">
+      <div class="sync-copy">
+        <h2 id="sync-title">Tus datos en tus dispositivos</h2>
+        <p id="sync-status" role="status" aria-live="polite">Guardado en este dispositivo. Configura Supabase para sincronizar.</p>
+      </div>
+      <form class="sync-form" id="sync-form">
+        <label class="sr-only" for="sync-email">Correo para sincronizar</label>
+        <input id="sync-email" name="email" type="email" autocomplete="email" placeholder="Tu correo" required>
+        <label class="sr-only" for="sync-password">Contraseña de sincronización</label>
+        <input id="sync-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)" required>
+        <div class="sync-actions">
+          <button type="submit" id="sync-sign-in">Iniciar sesión</button>
+          <button type="button" id="sync-sign-up">Crear cuenta</button>
+          <button type="button" id="sync-sign-out" hidden>Cerrar sesión</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="content-grid">
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div class="section-icon" aria-hidden="true">+</div>
+          <div>
+            <h2 id="form-title">Añadir jornada</h2>
+            <p>Un día a la vez, a tu ritmo.</p>
+          </div>
+        </div>
+        <form id="hours-form">
+          <label for="open-calendar">Fecha</label>
+          <div class="date-picker" id="date-picker">
+            <input id="work-date" name="date" type="hidden">
+            <button class="date-trigger" id="open-calendar" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar-popup">
+              <span id="selected-date-label">Selecciona una fecha</span>
+              <span class="date-trigger-icon" aria-hidden="true">▦</span>
+            </button>
+            <div class="calendar-popover" id="calendar-popup" role="dialog" aria-label="Elegir fecha" hidden>
+              <div class="calendar-header">
+                <button class="calendar-nav" id="previous-month" type="button" aria-label="Mes anterior">‹</button>
+                <strong id="calendar-month"></strong>
+                <button class="calendar-nav" id="next-month" type="button" aria-label="Mes siguiente">›</button>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div class="calendar-days" id="calendar-days"></div>
+              <div class="calendar-footer">
+                <span>Elige el día de tu jornada</span>
+                <button id="choose-today" type="button">Hoy</button>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="shift-fieldset">
+            <legend>Horario de trabajo <span class="required-tag">Obligatorio</span></legend>
+            <div class="shift-inputs">
+              <div class="shift-field">
+                <label for="start-time">Hora de entrada</label>
+                <div class="time-input-shell">
+                  <span class="time-input-icon" aria-hidden="true">◷</span>
+                  <input id="start-time" name="startTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="time-format-hint" placeholder="09:00" title="Formato de 24 horas, por ejemplo 09:00 o 0900." required>
+                </div>
+              </div>
+              <div class="shift-field">
+                <label for="end-time">Hora de salida</label>
+                <div class="time-input-shell">
+                  <span class="time-input-icon" aria-hidden="true">◷</span>
+                  <input id="end-time" name="endTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="time-format-hint" placeholder="17:30" title="Formato de 24 horas, por ejemplo 17:30 o 1730." required>
+                </div>
+              </div>
+            </div>
+            <p class="time-format-hint" id="time-format-hint">Formato 24 h: escribe HH:MM o cuatro cifras (por ejemplo, 0930).</p>
+          </fieldset>
+
+          <div class="break-field">
+            <label for="break-minutes">Descanso <span class="optional">(opcional · minutos)</span></label>
+            <div class="break-input-wrap">
+              <input id="break-minutes" name="breakMinutes" type="number" min="0" max="1439" step="1" placeholder="0" inputmode="numeric">
+              <span>min</span>
+            </div>
+            <p class="break-hint">Se descuenta del total trabajado.</p>
+          </div>
+
+          <div class="calculation-preview" aria-live="polite" aria-atomic="true">
+            <span>Horas netas del día</span>
+            <strong id="calculated-duration">Ingresa las horas</strong>
+          </div>
+
+          <label for="work-note">Nota <span class="optional">(opcional)</span></label>
+          <input id="work-note" name="note" type="text" maxlength="120" placeholder="Ej. Salí antes para una cita">
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="submit-button" type="submit">Guardar jornada <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="records-section" aria-labelledby="records-title">
+        <div class="records-heading">
+          <div>
+            <h2 id="records-title">Jornadas registradas</h2>
+            <p id="entry-count">Todavía no hay jornadas</p>
+          </div>
+          <span class="calendar-mark" aria-hidden="true">▦</span>
+        </div>
+        <div class="records-list" id="records-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">◷</span>
+          <strong>Aún no hay registros</strong>
+          <span>Tu primera jornada aparecerá aquí.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="weekly-card" aria-labelledby="weekly-title">
+      <div class="weekly-heading">
+        <div>
+          <p class="eyebrow">RESUMEN SEMANAL</p>
+          <h2 id="weekly-title">Horas por día</h2>
+          <p class="week-range" id="week-range"></p>
+        </div>
+        <div class="week-navigation" aria-label="Cambiar semana">
+          <button id="previous-week" type="button" aria-label="Semana anterior">‹</button>
+          <button id="next-week" type="button" aria-label="Semana siguiente">›</button>
+        </div>
+      </div>
+      <div class="week-chart" id="week-chart" role="list" aria-label="Horas trabajadas cada día de la semana"></div>
+      <p class="chart-note"><span class="chart-legend"></span> Cada barra tiene un tope visual de 8 h 30 min; el total real se muestra encima.</p>
+    </section>
+
+    <footer>El total diario se calcula entre entrada y salida, descontando el descanso indicado. Si la salida es antes de la entrada, se considera el día siguiente.</footer>
+  </main>
+</body>
+</html>
