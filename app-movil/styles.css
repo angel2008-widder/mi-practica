@@ -289,9 +289,9 @@ fieldset legend { padding: 0; }
 .empty-state span:last-child { font-size: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .weekly-card { margin-top: 20px; padding: 22px 24px 17px; }
-.weekly-card.reveal-pending { visibility: hidden; opacity: 0; transform: translateY(22px); }
-.weekly-card.reveal-pending.reveal-ready { transition: opacity .7s ease, transform .7s ease, visibility 0s linear .7s; }
-.weekly-card.reveal-pending.is-visible { visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
+.reveal-card.reveal-pending { visibility: hidden; opacity: 0; transform: translateY(22px); }
+.reveal-card.reveal-pending.reveal-ready { transition: opacity .7s ease, transform .7s ease, visibility 0s linear .7s; }
+.reveal-card.reveal-pending.is-visible { visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
 .weekly-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .weekly-heading .eyebrow { margin-bottom: 6px; }
 .weekly-heading h2 { margin: 0 0 4px; font-size: 16px; }
@@ -369,9 +369,9 @@ footer { padding: 18px 0 0; color: #9da2b5; font-size: 10px; text-align: center;
 
 @media (prefers-reduced-motion: reduce) {
   .chart-bar-fill { transition: none; }
-  .weekly-card.reveal-pending { transform: none; transition: none; }
-  .weekly-card.reveal-pending.reveal-ready,
-  .weekly-card.reveal-pending.is-visible { transition: none; }
+  .reveal-card.reveal-pending { transform: none; transition: none; }
+  .reveal-card.reveal-pending.reveal-ready,
+  .reveal-card.reveal-pending.is-visible { transition: none; }
 }
 
 @media (max-width: 680px) {

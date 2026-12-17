@@ -25,11 +25,11 @@ const progressFill = document.querySelector("#progress-fill");
 const progressTrack = document.querySelector('[role="progressbar"]');
 const weekRange = document.querySelector("#week-range");
 const weekChart = document.querySelector("#week-chart");
-const weeklyCard = document.querySelector(".weekly-card");
+const revealCards = document.querySelectorAll(".reveal-card");
 const nextWeekButton = document.querySelector("#next-week");
 let displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let weekOffset = 0;
-let weeklyVisibilityInitialized = false;
+let revealVisibilityInitialized = false;
 
 const DAILY_TARGET_MINUTES = 8 * 60 + 30;
 
@@ -285,27 +285,32 @@ function renderWeeklyChart() {
   nextWeekButton.disabled = weekOffset >= 0;
 }
 
-function updateWeeklyCardVisibility() {
-  const bounds = weeklyCard.getBoundingClientRect();
-  const isInView = bounds.top < window.innerHeight - 40 && bounds.bottom > 40;
-  if (!weeklyVisibilityInitialized) {
-    weeklyCard.classList.add("reveal-pending");
-    if (isInView) weeklyCard.classList.add("reveal-ready", "is-visible");
-    weeklyVisibilityInitialized = true;
-    return;
-  }
+function updateRevealCardVisibility() {
+  for (const card of revealCards) {
+    const bounds = card.getBoundingClientRect();
+    const hasEnteredViewport = bounds.top < window.innerHeight - 40;
+    const isInView = card.classList.contains("reveal-on-top")
+      ? hasEnteredViewport && bounds.top > 40
+      : hasEnteredViewport && bounds.bottom > 40;
+    if (!revealVisibilityInitialized) {
+      card.classList.add("reveal-pending");
+      if (isInView) card.classList.add("reveal-ready", "is-visible");
+      continue;
+    }
 
-  weeklyCard.classList.add("reveal-ready");
-  weeklyCard.classList.toggle("is-visible", isInView);
+    card.classList.add("reveal-ready");
+    card.classList.toggle("is-visible", isInView);
+  }
+  revealVisibilityInitialized = true;
 }
 
-let weeklyVisibilityUpdatePending = false;
-function scheduleWeeklyVisibilityUpdate() {
-  if (weeklyVisibilityUpdatePending) return;
-  weeklyVisibilityUpdatePending = true;
+let revealVisibilityUpdatePending = false;
+function scheduleRevealVisibilityUpdate() {
+  if (revealVisibilityUpdatePending) return;
+  revealVisibilityUpdatePending = true;
   requestAnimationFrame(() => {
-    weeklyVisibilityUpdatePending = false;
-    updateWeeklyCardVisibility();
+    revealVisibilityUpdatePending = false;
+    updateRevealCardVisibility();
   });
 }
 
@@ -493,9 +498,9 @@ window.practiceApp = {
 setToday();
 updateCalculation();
 render();
-updateWeeklyCardVisibility();
-window.addEventListener("scroll", scheduleWeeklyVisibilityUpdate, { passive: true });
-window.addEventListener("resize", scheduleWeeklyVisibilityUpdate);
+updateRevealCardVisibility();
+window.addEventListener("scroll", scheduleRevealVisibilityUpdate, { passive: true });
+window.addEventListener("resize", scheduleRevealVisibilityUpdate);
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch((error) => {
