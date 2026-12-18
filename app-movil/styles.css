@@ -100,6 +100,9 @@ h1 {
 .intro-copy { margin-bottom: 0; color: var(--muted); font-size: 14px; }
 
 .progress-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
   padding: 25px 28px 20px;
   border-radius: 15px;
   background: var(--brand-gradient);
@@ -107,19 +110,19 @@ h1 {
   color: #171927;
 }
 
-.progress-heading { justify-content: space-between; margin-bottom: 20px; }
+.progress-heading { grid-column: 1; grid-row: 1; justify-content: flex-start; margin-bottom: 20px; }
 .progress-card .eyebrow { margin-bottom: 8px; color: #292b46; }
 .progress-card h2 { margin: 0; font-size: clamp(29px, 4vw, 37px); font-weight: 700; letter-spacing: -1px; }
 .unit { font-size: .72em; }
 .progress-divider { padding: 0 5px; color: #3b3d58; font-size: .7em; font-weight: 400; }
 .goal { color: #34354f; font-size: .68em; font-weight: 600; }
-.remaining-box { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.remaining-box { grid-column: 2; grid-row: 1; display: flex; align-self: center; flex-direction: column; align-items: flex-end; gap: 5px; }
 .remaining-label { color: #343650; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
 .remaining-box strong { font-family: "Segoe UI", Arial, sans-serif; font-size: 20px; }
 
-.progress-track { height: 8px; overflow: hidden; border-radius: 20px; background: #20213845; }
+.progress-track { grid-column: 1 / -1; grid-row: 2; height: 8px; overflow: hidden; border-radius: 20px; background: #20213845; }
 .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #f2f1ff; transition: width .3s ease; }
-.progress-foot { justify-content: space-between; margin-top: 11px; color: #333650; font-size: 11px; }
+.progress-foot { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; margin-top: 11px; color: #333650; font-size: 11px; }
 .progress-foot strong { color: #171927; font-weight: 700; }
 
 .content-grid {
@@ -462,6 +465,13 @@ footer { padding: 18px 0 0; color: #9da2b5; font-size: 10px; text-align: center;
 }
 
 @media (max-width: 480px) {
+  .progress-card { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .progress-heading { grid-column: 1; grid-row: 1; margin-bottom: 14px; }
+  .progress-track { grid-column: 1; grid-row: 2; }
+  .progress-foot { grid-column: 1; grid-row: 3; }
+  .remaining-box { grid-column: 1; grid-row: 4; align-self: stretch; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #34354f35; }
+  .remaining-label { font-size: 10px; }
+  .remaining-box strong { font-size: 18px; }
   .saved-label { gap: 0; font-size: 0; }
 }
 

@@ -12,7 +12,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>Mis horas de trabajo</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
   <script src="sync.js?v=5" defer></script>
@@ -45,10 +45,10 @@
           <p class="eyebrow">TU PROGRESO</p>
           <h2 id="progress-title"><span id="completed-hours">0 h</span> <span class="progress-divider">/</span> <span class="goal">360 h</span></h2>
         </div>
-        <div class="remaining-box">
-          <span class="remaining-label">TE FALTAN</span>
-          <strong id="remaining-hours">360 h</strong>
-        </div>
+      </div>
+      <div class="remaining-box">
+        <span class="remaining-label">TE FALTAN</span>
+        <strong id="remaining-hours">360 h</strong>
       </div>
       <div class="progress-track" role="progressbar" aria-label="Progreso de horas completadas" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
