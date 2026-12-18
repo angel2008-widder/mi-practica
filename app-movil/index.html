@@ -12,7 +12,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <title>Mis horas de trabajo</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
   <script src="sync.js?v=5" defer></script>
@@ -141,18 +141,18 @@
                 <label for="start-time">Hora de entrada</label>
                 <div class="time-input-shell">
                   <span class="time-input-icon" aria-hidden="true">◷</span>
-                  <input id="start-time" name="startTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="time-format-hint" placeholder="09:00" title="Formato de 24 horas, por ejemplo 09:00 o 0900." required>
+                  <input id="start-time" name="startTime" type="time" step="60" autocomplete="off" aria-describedby="time-format-hint" required>
                 </div>
               </div>
               <div class="shift-field">
                 <label for="end-time">Hora de salida</label>
                 <div class="time-input-shell">
                   <span class="time-input-icon" aria-hidden="true">◷</span>
-                  <input id="end-time" name="endTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="time-format-hint" placeholder="17:30" title="Formato de 24 horas, por ejemplo 17:30 o 1730." required>
+                  <input id="end-time" name="endTime" type="time" step="60" autocomplete="off" aria-describedby="time-format-hint" required>
                 </div>
               </div>
             </div>
-            <p class="time-format-hint" id="time-format-hint">Formato 24 h: escribe HH:MM o cuatro cifras (por ejemplo, 0930).</p>
+            <p class="time-format-hint" id="time-format-hint">Selecciona la hora en el selector.</p>
           </fieldset>
 
           <div class="break-field">

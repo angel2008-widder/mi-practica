@@ -1,7 +1,7 @@
-const CACHE_NAME = "mi-practica-mobile-v6";
+const CACHE_NAME = "mi-practica-mobile-v7";
 const APP_SHELL = [
-  "./index.html?v=6",
-  "./styles.css?v=6",
+  "./index.html?v=7",
+  "./styles.css?v=7",
   "./app.js",
   "./supabase-config.js",
   "./sync.js?v=5",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() => caches.match(event.request).then((cachedResponse) => {
         if (cachedResponse) return cachedResponse;
-        if (event.request.mode === "navigate") return caches.match("./index.html?v=6");
+        if (event.request.mode === "navigate") return caches.match("./index.html?v=7");
         return Response.error();
       }))
   );
