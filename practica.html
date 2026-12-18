@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaffff">
   <title>Mi Práctica</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
   <script src="cloud-sync.js?v=5" defer></script>
@@ -131,17 +131,49 @@
             <legend>Horario de trabajo <span class="required-tag">Obligatorio</span></legend>
             <div class="shift-inputs">
               <div class="shift-field">
-                <label for="start-time">Hora de entrada</label>
-                <div class="time-input-shell">
-                  <span class="time-input-icon" aria-hidden="true">◷</span>
-                  <input id="start-time" name="startTime" type="time" step="60" autocomplete="off" aria-describedby="time-format-hint" required>
+                <label id="start-time-label">Hora de entrada</label>
+                <div class="time-picker" data-time-picker data-default-hour="09" data-default-minute="00">
+                  <input id="start-time" name="startTime" type="hidden">
+                  <button class="time-input-shell time-picker-trigger" type="button" aria-labelledby="start-time-label start-time-display" aria-controls="start-time-panel" aria-expanded="false" aria-required="true">
+                    <span class="time-input-icon" aria-hidden="true">◷</span>
+                    <span class="time-picker-value" id="start-time-display">Elige hora</span>
+                    <span class="time-picker-chevron" aria-hidden="true">⌄</span>
+                  </button>
+                  <div class="time-picker-popover" id="start-time-panel" hidden>
+                    <div class="time-picker-selectors">
+                      <label for="start-time-hour">Hora</label>
+                      <select id="start-time-hour" data-time-hour></select>
+                      <label for="start-time-minute">Minuto</label>
+                      <select id="start-time-minute" data-time-minute></select>
+                    </div>
+                    <div class="time-picker-actions">
+                      <button class="time-picker-cancel" type="button" data-time-cancel>Cancelar</button>
+                      <button class="time-picker-confirm" type="button" data-time-confirm>Usar hora</button>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="shift-field">
-                <label for="end-time">Hora de salida</label>
-                <div class="time-input-shell">
-                  <span class="time-input-icon" aria-hidden="true">◷</span>
-                  <input id="end-time" name="endTime" type="time" step="60" autocomplete="off" aria-describedby="time-format-hint" required>
+                <label id="end-time-label">Hora de salida</label>
+                <div class="time-picker" data-time-picker data-default-hour="17" data-default-minute="30">
+                  <input id="end-time" name="endTime" type="hidden">
+                  <button class="time-input-shell time-picker-trigger" type="button" aria-labelledby="end-time-label end-time-display" aria-controls="end-time-panel" aria-expanded="false" aria-required="true">
+                    <span class="time-input-icon" aria-hidden="true">◷</span>
+                    <span class="time-picker-value" id="end-time-display">Elige hora</span>
+                    <span class="time-picker-chevron" aria-hidden="true">⌄</span>
+                  </button>
+                  <div class="time-picker-popover" id="end-time-panel" hidden>
+                    <div class="time-picker-selectors">
+                      <label for="end-time-hour">Hora</label>
+                      <select id="end-time-hour" data-time-hour></select>
+                      <label for="end-time-minute">Minuto</label>
+                      <select id="end-time-minute" data-time-minute></select>
+                    </div>
+                    <div class="time-picker-actions">
+                      <button class="time-picker-cancel" type="button" data-time-cancel>Cancelar</button>
+                      <button class="time-picker-confirm" type="button" data-time-confirm>Usar hora</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

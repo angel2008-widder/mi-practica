@@ -126,6 +126,79 @@ function normalizeTimeValue(value) {
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
+function initializeTimePickers() {
+  document.querySelectorAll("[data-time-picker]").forEach((picker) => {
+    const input = picker.querySelector('input[type="hidden"]');
+    const trigger = picker.querySelector(".time-picker-trigger");
+    const display = picker.querySelector(".time-picker-value");
+    const panel = picker.querySelector(".time-picker-popover");
+    const hourSelect = picker.querySelector("[data-time-hour]");
+    const minuteSelect = picker.querySelector("[data-time-minute]");
+    const confirmButton = picker.querySelector("[data-time-confirm]");
+    const cancelButton = picker.querySelector("[data-time-cancel]");
+
+    for (let hour = 0; hour < 24; hour += 1) {
+      const value = String(hour).padStart(2, "0");
+      hourSelect.add(new Option(`${value} h`, value));
+    }
+    for (let minute = 0; minute < 60; minute += 1) {
+      const value = String(minute).padStart(2, "0");
+      minuteSelect.add(new Option(value, value));
+    }
+
+    function closePicker() {
+      panel.hidden = true;
+      picker.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("click", () => {
+      if (!panel.hidden) {
+        closePicker();
+        return;
+      }
+
+      const currentTime = normalizeTimeValue(input.value)
+        || `${picker.dataset.defaultHour}:${picker.dataset.defaultMinute}`;
+      const [hour, minute] = currentTime.split(":");
+      hourSelect.value = hour;
+      minuteSelect.value = minute;
+      panel.hidden = false;
+      picker.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+    });
+
+    confirmButton.addEventListener("click", () => {
+      input.value = `${hourSelect.value}:${minuteSelect.value}`;
+      display.textContent = input.value;
+      display.classList.add("has-time");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      closePicker();
+    });
+
+    cancelButton.addEventListener("click", closePicker);
+    picker.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        closePicker();
+        trigger.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!picker.contains(event.target)) closePicker();
+    });
+  });
+}
+
+function resetTimePickers() {
+  document.querySelectorAll("[data-time-picker]").forEach((picker) => {
+    picker.querySelector(".time-picker-value").textContent = "Elige hora";
+    picker.querySelector(".time-picker-value").classList.remove("has-time");
+    picker.querySelector(".time-picker-popover").hidden = true;
+    picker.classList.remove("is-open");
+    picker.querySelector(".time-picker-trigger").setAttribute("aria-expanded", "false");
+  });
+}
+
 function updateCalculation() {
   const breakMinutes = breakInput.value === "" ? 0 : Number(breakInput.value);
   const duration = getShiftMinutes(startTimeInput.value, endTimeInput.value, breakMinutes);
@@ -423,6 +496,7 @@ function normalizeTimeField(input) {
   updateCalculation();
 }
 
+initializeTimePickers();
 startTimeInput.addEventListener("input", updateCalculation);
 endTimeInput.addEventListener("input", updateCalculation);
 startTimeInput.addEventListener("blur", () => normalizeTimeField(startTimeInput));
@@ -467,6 +541,7 @@ form.addEventListener("submit", (event) => {
   }
   void window.practiceSync?.upsert(entry);
   form.reset();
+  resetTimePickers();
   setToday();
   updateCalculation();
   render();
